@@ -10,7 +10,7 @@ Nền tảng tự động hóa quy trình phê duyệt nội bộ (Xin nghỉ ph
 
 ## 2. Hướng dẫn cài đặt cho thành viên nhóm
 ```bash
-git clone <link-repo-github>
+git clone https://github.com/VInh-cmd/-n-qu-n-l-kho-t-ch-h-p-A.I-Agent.git
 cd dynamic-approval-platform
 composer install
 npm install && npm run build
