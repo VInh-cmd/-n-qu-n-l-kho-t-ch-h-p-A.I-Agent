@@ -84,15 +84,20 @@ class DatabaseSeeder extends Seeder
         Workflow::updateOrCreate(['type' => 'onboarding'], ['name' => 'Quy trình Onboarding nhân viên mới', 'is_active' => true]);
 
         // 5. Seed Warehouse Sample Data (for DEV 1)
-        $unitCai = Unit::updateOrCreate(['name' => 'Cái'], ['short_name' => 'Cái']);
-        $unitHop = Unit::updateOrCreate(['name' => 'Hộp'], ['short_name' => 'Hộp']);
+        $unitCai = Unit::updateOrCreate(['name' => 'Cái'], ['symbol' => 'Cái']);
+        $unitHop = Unit::updateOrCreate(['name' => 'Hộp'], ['symbol' => 'Hộp']);
 
-        $catIT = Category::updateOrCreate(['name' => 'Thiết bị IT']);
-        $catOffice = Category::updateOrCreate(['name' => 'Văn phòng phẩm']);
+        $catIT = Category::updateOrCreate(['slug' => 'thiet-bi-it'], ['name' => 'Thiết bị IT']);
+        $catOffice = Category::updateOrCreate(['slug' => 'van-phong-pham'], ['name' => 'Văn phòng phẩm']);
 
         Supplier::updateOrCreate(
             ['email' => 'sales@phongvu-demo.vn'],
-            ['name' => 'Công ty Thiết bị Tin học Demo', 'phone' => '02812345678', 'address' => 'TP. Hồ Chí Minh']
+            [
+                'name' => 'Công ty Thiết bị Tin học Demo',
+                'contact_person' => 'Nguyễn Văn A',
+                'phone' => '02812345678',
+                'address' => 'TP. Hồ Chí Minh',
+            ]
         );
 
         Product::updateOrCreate(
