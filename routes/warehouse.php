@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Warehouse\InventoryCheckController;
 use App\Http\Controllers\Warehouse\InventoryTransactionController;
 use App\Http\Controllers\Warehouse\MasterDataController;
 use App\Http\Controllers\Warehouse\ProductController;
@@ -30,6 +31,13 @@ Route::middleware(['auth', 'role:warehouse,procurement,approver,admin'])
         // Nhập / Xuất kho nội bộ
         Route::get('transactions', [InventoryTransactionController::class, 'index'])->name('transactions.index');
         Route::post('transactions', [InventoryTransactionController::class, 'store'])->name('transactions.store');
+
+        // Kiểm kê & Cân bằng kho
+        Route::get('checks', [InventoryCheckController::class, 'index'])->name('checks.index');
+        Route::get('checks/create', [InventoryCheckController::class, 'create'])->name('checks.create');
+        Route::post('checks', [InventoryCheckController::class, 'store'])->name('checks.store');
+        Route::get('checks/{check}', [InventoryCheckController::class, 'show'])->name('checks.show');
+        Route::post('checks/{check}/complete', [InventoryCheckController::class, 'complete'])->name('checks.complete');
 
         // Đề xuất mua hàng & Báo giá
         Route::get('purchases', [PurchaseController::class, 'index'])->name('purchases.index');
