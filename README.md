@@ -34,7 +34,7 @@ php artisan serve
 - Cấp phê duyệt: `approver@smbplus.vn`
 
 ## 4. Phân chia thư mục & nhánh Git (tránh xung đột code)
-- **DEV 1 (Kho & Phê duyệt mua hàng):** Nhánh `feat/warehouse-procurement` | `routes/warehouse.php` | `Controllers/Warehouse/` | `views/warehouse/`
-- **DEV 2 (Core, Users, Workflow & AI):** Nhánh `feat/core-workflow-ai` | `routes/core.php` | `Controllers/Core/` | `Services/ApprovalService.php` | `Services/AI/AIService.php` | `views/core/`
-- **DEV 3 (Nghỉ phép, Onboarding & Báo cáo):** Nhánh `feat/hr-leave-onboarding` | `routes/hr.php` | `Controllers/HR/` | `views/hr/`
-- **TESTER:** Kiểm thử trên nhánh `dev`, ghi nhận Bug Report qua GitHub Issues.
+- **DEV 1 (Database + Kho & Mua hàng + Phân quyền):** Nhánh `feat/warehouse-rbac` | `routes/warehouse.php` | `Controllers/Warehouse/` | `views/warehouse/`
+- **DEV 2 (Frontend toàn hệ thống):** Nhánh `feat/frontend-ui` | `resources/views/` | `resources/css/` | `resources/js/`
+- **DEV 3 (AI Agent + Backend Workflow & HR):** Nhánh `feat/ai-workflow-hr` | `routes/core.php` | `routes/hr.php` | `Services/ApprovalService.php` | `Services/AI/AIService.php`
+- **TESTER (Kiểm thử & Tài liệu):** Kiểm thử trên nhánh `dev`, ghi nhận Bug Report qua GitHub Issues.
