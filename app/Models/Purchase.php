@@ -47,4 +47,9 @@ class Purchase extends Model
     {
         return $this->belongsTo(User::class, 'created_by');
     }
+
+    public function quotations(): HasMany
+    {
+        return $this->hasMany(PurchaseQuotation::class);
+    }
 }
