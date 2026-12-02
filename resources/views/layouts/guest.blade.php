@@ -14,7 +14,6 @@
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
-        @livewireStyles
     </head>
     <body class="font-sans text-foreground antialiased bg-background">
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0">
@@ -22,6 +21,5 @@
                 {{ $slot }}
             </div>
         </div>
-        @livewireScripts
     </body>
 </html>
